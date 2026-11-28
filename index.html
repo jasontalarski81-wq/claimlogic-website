@@ -781,11 +781,18 @@
     btn.textContent = 'Creating your account...';
 
     try {
-      const res = await fetch('https://app.getclaimlogic.com/api/register', {
+      const opts = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ company_name, email, password, phone, accepted_terms: true }),
-      });
+      };
+      let res;
+      try { res = await fetch('https://app.getclaimlogic.com/api/register', opts); }
+      catch (netErr) {
+        await new Promise(r => setTimeout(r, 1500));
+        try { res = await fetch('https://app.getclaimlogic.com/api/register', opts); }
+        catch (netErr2) { throw new Error('Connection problem — please check your internet and try again, or call (636) 541-7005.'); }
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Registration failed');
 
