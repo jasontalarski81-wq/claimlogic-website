@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+  // ── Ad pixels: paste IDs here. Empty = pixel never loads. ──
+  window.CL_PIXELS = { meta: '1340481101469928', tiktok: '' };
+  </script>
   <script>if(location.protocol==="http:"&&location.hostname!=="localhost"){location.replace("https://"+location.host+location.pathname+location.search+location.hash)}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +17,7 @@
   <meta property="og:description" content="Fully automated CRM for insurance restoration roofers. Starting at $179.99/month · 10 users included. Customer portals, roof measure, storm tracker, referral program, and more.">
   <meta property="og:image" content="https://getclaimlogic.com/claimlogic-banner-logo.png">
   <link rel="icon" type="image/png" href="claimlogic-banner-logo.png">
+  <script src="/cl-pixels.js" defer></script>
 
   <script>
   // Inline Lucide icons — only the 15 we use (replaces 356KB CDN)
@@ -829,6 +834,9 @@
       // Save token so they're logged in when they return from Stripe
       try { localStorage.setItem('claimlogic_token', data.token); } catch(x) {}
 
+      // Ad pixels: account created (give the pixel a moment before leaving for Stripe)
+      try { if (window.clTrackNow) { window.clTrackNow('CompleteRegistration', { content_name: 'ClaimLogic signup', value: selectedPlan() === 'pro' ? 279.99 : 179.99, currency: 'USD' }); await new Promise(function (r) { setTimeout(r, 600); }); } } catch (x) {}
+
       // Paid at signup: redirect to Stripe Checkout ($179.99/mo ClaimLogic, $279.99/mo ClaimLogic Pro)
       if (data.checkoutUrl) {
         window.location.href = data.checkoutUrl;
@@ -897,19 +905,5 @@
 var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap';document.head.appendChild(fl);
 </script>
 
-<!-- Deferred: Meta Pixel (load after page renders) -->
-<script>
-setTimeout(function(){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window,document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init','1340481101469928');
-  fbq('track','PageView');
-}, 2000);
-</script>
 </body>
 </html>
